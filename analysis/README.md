@@ -11,7 +11,7 @@ Run from a folder holding `py/` (these scripts), `dl/` (downloads) and `work/` (
 | Rule 5, other excursions | `flat3.py` (final), `flat.py`, `flat2.py` | printed |
 | Injections: efficiency, neighbors, dust | `injfin.py` | `if_*.json` |
 | Injections with every single-band rule, pooled with the above | `injfull.py`, `survfull.py`, `cmpeff.py`, `rates3.py`, `dust3.py` | `ig_*.json`, `ip_*.json` |
-| Same tests on all 733 survivors | `survey.py` | `sv_*.json` |
+| Same tests on all 733 survivors | `survey.py`, `survey_refit.py` (two fits that needed a different solver) | `sv_*.json` |
 | Expected numbers | `expect.py`, `rates.py`, `lprate.py` | printed |
 | Blending from pulsation | `blend.py` | printed |
 | Long-period variables | `lpvscan.py`, `lpvfit.py`, `fsfit.py` | `fit_o3lpv.json` |
