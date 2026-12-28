@@ -27,6 +27,11 @@ target-version = "py311"
 select = ["E", "F", "I", "UP", "B"]
 ignore = ["E501"]
 
+[tool.ruff.lint.isort]
+# util/edits.py shares its name with the edits/ folder, which git does not keep when empty.
+# Without this the import order depends on whether that folder exists.
+known-third-party = ["edits"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["util"]
