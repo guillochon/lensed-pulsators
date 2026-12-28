@@ -1,0 +1,5 @@
+# heliocentric versus geocentric relative proper motion: correction pi_rel*v_earth,perp/au
+import numpy as np; from astropy.coordinates import SkyCoord,get_body_barycentric_posvel; from astropy.time import Time; import astropy.units as u
+C={'14277':('18:08:26.85','-26:40:54.0',6425.3,8.1,(4.5,7.0),(3.3,6.3)),'29501':('17:47:55.82','-23:48:28.6',7601.7,9.6,(4.8,7.8),(3.3,7.2)),'15613':('18:12:54.67','-27:01:09.3',4950.1,26.7,(6.4,9.1),(4.0,7.3)),'23912':('17:38:27.13','-24:30:22.7',8249.1,26.8,(6.6,9.6),(3.9,7.2))}
+for n,(ra,de,t,DS,DL,mu) in C.items():
+    c=SkyCoord(ra,de,unit=('hourangle','deg')); k=np.array(c.cartesian.xyz); T=Time(t+2450000,format='jd'); v=(get_body_barycentric_posvel('earth',T)[1]-get_body_barycentric_posvel('sun',T)[1]).xyz.to(u.au/u.yr).value; vp=np.linalg.norm(v-k*(v@k)); print(n,'v_perp %.1f au/yr (%.0f km/s)'%(vp,vp*4.74),'pi_rel',[round(1/d-1/DS,3) for d in DL],'max dmu mas/yr',[round((1/d-1/DS)*vp,2) for d in DL],'fraction of mu %.0f%%-%.0f%%'%(100*(1/DL[1]-1/DS)*vp/mu[1],100*(1/DL[0]-1/DS)*vp/mu[0]))

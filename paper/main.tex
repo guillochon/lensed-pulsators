@@ -1,0 +1,434 @@
+%% lensed-pulsators: Microlensed Pulsating Stars toward the Galactic Bulge: Four RR Lyrae Stars and a $\delta$ Scuti Star
+%% AAS Journals (ApJ, ApJL, ApJS, AJ, PSJ, RNAAS): AASTeX 7.0.1, aastex701.cls.
+%% One source, two typesettings, each built by a three-line wrapper that sets \papermode:
+%%   submit.tex   -> submit.pdf    single column, easy to referee and to read on screen
+%%   preprint.tex -> preprint.pdf  two columns, close to the published article; this goes to arXiv
+%% Build both:  cd paper && latexmk -pdf
+%% arXiv:       python util/arxiv_zip.py
+\providecommand{\papermode}{submit}
+\newif\iftwocol
+\def\pmpreprint{preprint}\edef\pmgiven{\papermode}
+\ifx\pmpreprint\pmgiven \twocoltrue \fi
+\iftwocol
+  \documentclass[twocolumn]{aastex701}
+\else
+  \documentclass{aastex701}
+\fi
+
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{booktabs}
+
+% Paper-wide macros, the ADS journal abbreviations, and the theorem environments.
+\input{macros}
+
+% Keep short inline math on one line in the single-column layout. A long formula that
+% must break is wrapped as {\relpenalty=200 $...$}. Two columns keep TeX's defaults.
+\iftwocol
+  \emergencystretch=3em
+\else
+  \relpenalty=10000
+  \binoppenalty=10000
+  \emergencystretch=1em
+\fi
+
+\shorttitle{Microlensed Pulsating Stars}
+\shortauthors{Guillochon}
+
+\begin{document}
+
+\title{Microlensed Pulsating Stars toward the Galactic Bulge: Four RR Lyrae Stars and a $\delta$ Scuti Star}
+
+\author{James Guillochon}
+\affiliation{Independent Researcher}
+\email{guillochon@gmail.com}
+
+% The abstract is primitive TeX on purpose: arXiv and the journal take it as pasted text.
+\begin{abstract}
+Microlensing of a pulsating star reveals two quantities that most events leave unknown: the distance of the source, and its share of the observed light. We present five such events toward the Galactic bulge, found by matching event lists to OGLE variable stars and searching 83,524 RR Lyrae light curves. In four RR Lyrae stars (OGLE-BLG-RRLYR-14277, 15613, 23912 and 29501) and the $\delta$ Scuti star OGLE-BLG-DSCT-04646 the pulsation is magnified with the mean light, so the pulsator is the lensed star and not a neighbor. OGLE had reported or flagged two of them. We accept 15613, which lacks color data, on an argument made after our rules were fixed. The RR Lyrae stars lie from 8 to 29 kpc. Two are at 25 to 29 kpc, and the Gaia proper motion of 15613 makes it a member of the Sagittarius dwarf galaxy. In a simple Galactic model a third to a half of their lenses lie beyond the Galactic center. No event needs a second source or a second lens. In 14277 at most 3.6\% of the light is not magnified, which limits a main-sequence lens to about 0.9 solar masses. The lenses of the RR Lyrae stars should now be 30 to 130 mas from their sources, so imaging could weigh luminous ones. The direct search yields three events, including the candidate RRLYR-04308, where 2.02 $\pm$ 0.09 are expected. A larger sample would map lenses against distance.
+\end{abstract}
+
+\keywords{Gravitational microlensing --- RR Lyrae variable stars --- Delta Scuti variable stars --- Galactic bulge --- Sagittarius dwarf spheroidal galaxy}
+
+%% ---- BODY ----
+\section{Introduction}
+\label{sec:intro}
+Microlensing detects stars, remnants and planets by their gravity alone, so it is one of the few ways to count the faint and dark objects of the Galaxy. A single event says little about its lens, however. The light curve \citep{Paczynski1986} gives one timescale, which combines the mass of the lens, the distances of lens and source, and their relative motion. The source flux is often degenerate with the light of unresolved neighbors, and the source is usually assumed to lie in the bulge.
+
+A pulsating source removes two of these unknowns. A period--luminosity relation gives its distance. Only the source pulsates, so the size of the magnified pulsation measures its flux, and any remaining light must come from the lens, a companion or a neighbor. This matters for three questions.
+
+\emph{Where are the lenses?} The chance of lensing grows with every star along the line of sight. Sources at known distances in front of, inside and behind the bulge would measure how lenses are distributed with depth, including on the far side of the Galaxy. RR Lyrae stars suit this well. They are old, luminous enough to be cataloged beyond the bulge, and present both in the bulge and in the Sagittarius dwarf galaxy. \citet{Cseresnjes2001} showed that sources in Sagittarius would be valuable if they could be recognized.
+
+\emph{What are the lenses?} A known source distance and a limit on the lens light narrow the mass of the lens. Once the two stars separate, high-resolution images can show the lens itself \citep{Kozlowski2007, Henderson2014}.
+
+\emph{Do the sources have companions?} Few RR Lyrae stars are known in binaries. The candidates found from light-travel time have periods above 1000~d and mostly near 3000--4000~d \citep{Hajdu2021}, or separations of a few au. That is comparable to or smaller than the Einstein radius projected onto the source, so a luminous companion would be lensed as a second source \citep{Griest1992}.
+
+Several of these ideas have been applied or proposed. \citet{Assef2006} used the pulsation of the source to measure blending in MACHO 97-SMC-1, and \citet{Wyrzykowski2006} studied OGLE events with variable baselines. Theory for radially and non-radially pulsating sources was given by \citet{Bonanno2004}, \citet{Sajadian2020b, Sajadian2020} and \citet{Sajadian2021}. Oscillations of a giant source were used in OGLE-2017-BLG-1186 \citep{Li2019}, and \citet{Wyrzykowski2023} noted an event on an OGLE small-amplitude red giant (OSARG).
+
+For classical pulsators the record is thinner. \citet{Soszynski2014} reported that the RR Lyrae star OGLE-BLG-RRLYR-14277 was lensed in 2013 (OGLE-2013-BLG-0665 = MOA-2013-BLG-300). The remarks file of the OGLE catalog \citep{Soszynski2019} also flags RRLYR-29501 as an event in 2016. We found no paper that models either event or gathers a sample. We searched literature databases by topic, by event name and through the papers citing \citet{Soszynski2014} and found none. Several full-text queries timed out, so this does not prove that none exists.
+
+Here we build such a sample. Section~\ref{sec:data} describes the data, and Section~\ref{sec:selection} the search, the models and the rules for accepting an event. Section~\ref{sec:results} presents the events. We estimate false positives in Section~\ref{sec:false} and compare the number of events with expectation in Section~\ref{sec:rate}. Section~\ref{sec:other} summarizes searches of other stars and surveys, which the appendices describe in full. Section~\ref{sec:discussion} discusses what the events say about the lenses, the sources and the Galaxy. Star names below omit the prefix ``OGLE-BLG-''.
+
+\section{Data}\label{sec:data}
+We use the OGLE-III and OGLE-IV photometry \citep{Udalski2008, Udalski2015} released with the catalogs of RR Lyrae stars \citep{Soszynski2011, Soszynski2014, Soszynski2019}, $\delta$~Scuti stars \citep{Pietrukowicz2020, Soszynski2021}, long-period variables \citep{Soszynski2013} and Miras \citep{Iwanek2022}. The searched sets hold 66,758 OGLE-IV and 16,766 OGLE-III light curves of bulge RR Lyrae stars; many stars are in both. Event lists come from the OGLE alert system \citep{Udalski2003}, the published OGLE-III and OGLE-IV samples \citep{Wyrzykowski2015, Mroz2019}, the MOA-II nine-year table \citep{Koshimoto2023} and the KMTNet event lists \citep{Kim2016, Kim2018}. MOA light curves were taken from the NASA Exoplanet Archive and KMTNet pySIS photometry \citep{Albrow2009} from the public event pages. We use only KMTNet seasons that are no longer proprietary. Section~\ref{sec:allsky} adds light curves from ZTF \citep{Bellm2019, Masci2019}, ASAS-SN \citep{Shappee2014, Kochanek2017, Hart2023} and the OGLE collections outside the bulge.
+
+MOA alerts issued after 2014 are not covered, because the alert pages were unavailable. We did not find public KMTNet or MOA image stamps, so difference-image centroids could not be measured. The offsets between event and variable-star positions are $0\farcs00$ (14277, OGLE), $0\farcs2$ (15613, MOA), $0\farcs16$ (23912), $0\farcs44$ (29501) and $0\farcs20$ (DSCT-04646, KMTNet).
+
+\section{Selection}
+\label{sec:selection}
+\subsection{Positional matches}
+Position alone proves little in these fields. Among the MOA microlensing candidates, one RR Lyrae star lies within $0\farcs5$ where 0.16 are expected by chance, judged from shifted positions. In the OGLE and KMTNet lists there are three within $0\farcs5$ against 1.95 by chance, and three $\delta$~Scuti stars against 0.58. None of the pulsators lies within $1''$ of the 3,718 events of \citet{Wyrzykowski2015}. Every match was therefore tested with photometry.
+
+\subsection{Direct search}
+For each RR Lyrae light curve we divide out a Fourier model of the pulsation and slide point-lens templates with $2\le\tE\le140$~days along the residuals. The strength of a template match is the drop in $\chi^2$ when the template, with free amplitude, is added to the nightly mean residuals. Their errors include a floor of 0.7 times the night-to-night scatter. A first-stage survivor needs a strength above 80 and a brightening above 12\% and three times the residual scatter. The strongest dip must stay below 0.35 of the event's strength, and the strongest brightening more than $4\,\tE+20$~d from the peak below half of it. This leaves 507 OGLE-IV and 226 OGLE-III light curves. The same search left eight of 16,375 OGLE-IV $\delta$~Scuti stars, none of which passes the final tests. It gave no convincing event among 6,679 OGLE-III $\delta$~Scuti stars, 1,326 type II Cepheids, 149 Cepheids and 11,451 disk RR Lyrae stars.
+
+\subsection{Models and acceptance rules}\label{sec:rules}
+Survivors and matched events are fitted with pulsation alone and with four alternatives: a point lens acting on the pulsator, $f=A(t)F_{\rm s}(\phi)+F_{\rm b}$; a point lens acting on a constant neighbor, $f=F_{\rm s}(\phi)+[A(t)-1]F_{\rm n}$; an asymmetric Gaussian brightening in magnitudes, standing for a change in obscuration; and, for the events in Section~\ref{sec:results}, the lens models with annual parallax \citep{Gould1992}, started from both signs of $u_0$. The noise is a Mat\'ern-3/2 Gaussian process \citep{ForemanMackey2017} plus scaled white noise. Its parameters are fitted to data outside $3\,\tE$ (outside $2$ or $1.5\,\tE$ where the season is too short, or borrowed from the best site) and then frozen. We write $\dL$ for the difference in $-2\ln L$.
+
+The following rules were written down before the correlated-noise fits:
+\begin{enumerate}
+\item \textsc{detect}: lensing beats pulsation alone by $\dL\ge100$.
+\item \textsc{source}: a lensed pulsator beats a lensed neighbor by $\ge25$.
+\item \textsc{shape}: a point lens beats the smooth brightening by $\ge10$.
+\item \textsc{color}: the $V$ to $I$ ratio of the brightening in magnitudes agrees with 1 within $3\sigma$ and excludes 1.8, the value for standard dust, at $3\sigma$. The ratio uses the total light and is not corrected for blending.
+\item \textsc{flat}: with the event in the model, no lens template ($\tE=8$--100~d, at least five points within $\tE$) placed more than $2.5\,\tE$ from the peak improves $-2\ln L$ by more than 10\% of the event's own $\dL$.
+\end{enumerate}
+An event passing all five is confirmed. If only rule 3 or 4 cannot be decided it is a candidate; otherwise it is dropped. A parallax is quoted only if it improves the fit by at least 25 in every solution family. No measured lens mass is quoted without a measured angular Einstein radius; the masses in Section~\ref{sec:lenses} are estimates from a Galactic model. After the fits we added one requirement, that at least three points lie within $\tE$ of the peak (Section~\ref{sec:rate}).
+
+\section{Results}
+\label{sec:results}
+Table~\ref{tab:events} lists the outcome and Figure~\ref{fig:events} shows the five accepted events.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/events.pdf}
+\caption{The five accepted events. Left: magnification in magnitudes after dividing out the pulsation, with the best point-lens model (line). Right: amplitude of the pulsation in flux, relative to baseline, fitted separately in bins of model magnification. A lensed pulsator follows the solid line; a lensed neighbor would leave the pulsation unchanged (dashed).\label{fig:events}}
+\end{figure*}
+
+\subsection{Magnified pulsation}
+The right-hand panels of Figure~\ref{fig:events} show the central evidence. We bin the data by model magnification and, in each bin, fit the pulsation amplitude in flux as a free parameter. A lensed neighbor would leave it at its baseline value. It instead follows the magnification in all five stars, reaching $8.4\pm0.2$ times baseline in 15613 and $7.8\pm0.1$ in DSCT-04646. For 14277 the MOA data, which do not enter Table~\ref{tab:events}, independently give $\tE=32.1\pm0.3$~d and $u_0=0.423\pm0.004$, and prefer the lensed pulsator by 8641.
+
+Parallax improves none of the five by the required 25. The largest gain, 18.5 for the MOA data of 14277, is absent from the OGLE data and is probably seasonal systematics.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Lensed pulsating stars.}
+\label{tab:events}
+\begin{tabular}{llccllccrrc}
+\toprule
+Star & Type & Period & $I$ & Event (data) & $t_0$ & $\tE$ & $u_0$ & \multicolumn{2}{c}{$\dL$ over} & $r_{V/I}$ \\
+ & & (d) & (mag) & & & (d) & & neighbor & smooth & \\
+\midrule
+\multicolumn{11}{l}{\textit{Confirmed}} \\
+RRLYR-14277 & RRc & 0.28249 & 16.61 & OGLE-2013-BLG-0665$^{a}$ (O) & 6425.3 & $31.71\pm0.14$ & $0.422\pm0.001$ & 2558 & 2003 & $0.983\pm0.006$ \\
+RRLYR-29501 & RRc & 0.28348 & 17.87 & KMT-2016-BLG-1194$^{b}$ (O, K) & 7601.7 & $33.24\pm0.44$ & $0.564\pm0.004$ & 596 & 160 & $0.85\pm0.09$ \\
+RRLYR-23912 & RRab & 0.50362 & 19.29 & KMT-2018-BLG-2535 (K) & 8249.1 & $35.98\pm0.70$ & $0.322\pm0.008$ & 2149 & 722 & $1.05\pm0.13$ \\
+DSCT-04646 & $\delta$ Sct & 0.06553 & 18.58 & KMT-2024-BLG-0789 (K) & 10441.7 & $16.72\pm0.16$ & $0.117\pm0.001$ & 8845 & 18782 & $1.05\pm0.03$ \\
+\midrule
+\multicolumn{11}{l}{\textit{Accepted without rule 4 (no $V$ data in the event; Section~\ref{sec:15613})}} \\
+RRLYR-15613 & RRab & 0.71022 & 17.87 & MOA-2009-BLG-135 (M) & 4950.1 & $36.48\pm0.35$ & $0.095\pm0.001$ & 8473 & 3863 & \ldots \\
+\midrule
+\multicolumn{11}{l}{\textit{Candidate}} \\
+RRLYR-04308 & RRab & 0.51200 & 17.55 & new, 2004 (O) & 3344.4 & $107\pm2$$^{c}$ & $0.71\pm0.02$$^{c}$ & 44 & 75 & undecided \\
+\midrule
+\multicolumn{11}{l}{\textit{Dropped}} \\
+RRLYR-05506 & RRab & 0.64552 & 16.84 & none matched, 2002 (O) & 2511.6 & $31.5\pm1.1$ & $0.91\pm0.02$ & 74 & $-0.2$ & \ldots \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.97\textwidth}{\footnotesize Types, periods, magnitudes and event names are published values from the catalogs cited in Section~\ref{sec:data}. All other columns are derived here. $t_0$ is HJD$-$2450000. Data: O = OGLE $I$, K = KMTNet $I$, M = MOA red band. $\dL$ is the preference for a lensed pulsator over a lensed neighbor and over a smooth brightening. For OGLE data $\tE$ and $u_0$ assume no blended light. KMTNet and MOA data are difference fluxes, and each site has a free constant that absorbs any blended light. Uncertainties are formal $1\sigma$ values from the frozen noise model. $^{a}$Also MOA-2013-BLG-300; published as a lensed RR Lyrae star by \citet{Soszynski2014}. $^{b}$Flagged as an event in the remarks of \citet{Soszynski2019}. $^{c}$Without parallax; with parallax $\tE=82$--84~d and $|u_0|=0.44$--0.53.}
+\end{table*}
+
+\subsection{RRLYR-15613 and MOA-2009-BLG-135}\label{sec:15613}
+This event is in the published MOA table, but we found no record of its source as an RR Lyrae star. OGLE-III observations of the field ended more than five years earlier and the star has no OGLE-IV light curve, so the direct search could not find it. It is the most strongly magnified of the RR Lyrae events, with a peak magnification near 10.
+
+We have no $V$ data within the event, so rule 4 cannot be applied and under the rules as written the star would be only a candidate. We accept it on an argument made after the rules were fixed. The star has $V-I=0.98$, so its reddening is $E(V-I)\approx0.35$ and its total extinction $A_I\approx0.45$~mag. Clearing ordinary dust cannot brighten it by the observed 2.3~mag. This does not exclude gray dust, which reddens little and would also scale the pulsation with the mean light. Gray dust would have to dim the star by at least 2.3~mag for years before and after the event, clear for about two months, and return to the same level with the symmetric shape of a point lens. We consider this unlikely, but without colors we cannot rule it out.
+
+We tested this event further because the paper leans on it. We let the pulsation amplitude scale as $A^{g}$, where $g=1$ for a lensed pulsator and $g=0$ for a lensed neighbor. The fit gives $g=0.995\pm0.006$. The rising side alone, the falling side alone, two random halves, the better half of the data, fewer harmonics, a drift of the baseline and doubled noise all give 0.984--0.997. Leaving out the data within $0.5\,\tE$ of the peak gives $0.995\pm0.047$, and the lensed pulsator is still preferred to a neighbor by 281 and to a smooth brightening by 53. Its distance is 27--33~kpc for $\log Z=-3$ to $-2$, $A_I/E(V-I)=1.0$--1.6 and a source share of 0.88 to 1 of the light.
+
+\subsection{RRLYR-04308, a candidate from 2004}
+This star rose in 2004 and faded in 2005 with its peak hidden in the seasonal gap (Figure~\ref{fig:cand}). It passes rules 1, 2, 3 and 5, including when we add the sidebands of a slow modulation of the pulsation (the Blazhko effect). A single $V$ measurement during the decline shows a brightening of $0.22\pm0.05$~mag, between the 0.15 expected for lensing and 0.26 for dust, so the color test is undecided.
+
+The star did not brighten again. In 1,759 OGLE-IV epochs from 2010 to 2017 the median residual of each season stays within 0.008~mag of zero, which is what a lens predicts. A star behind variable dust might have changed again. No event in the OGLE alert lists lies within $2'$ of the star. ZTF does not reach its declination, and ASAS-SN began after the event.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\iftwocol\columnwidth\else0.62\textwidth\fi]{figures/candidates.pdf}
+\caption{The candidate RRLYR-04308 and the dropped star RRLYR-05506, after dividing out the pulsation. For 05506 a smooth brightening fits as well as a lens. The parallax curve is one of two solution families, and runs off the top of the panel in the seasonal gap.\label{fig:cand}}
+\end{figure}
+
+Parallax improves the fit by 36 and 38 in its two solution families, with $|\pi_{\rm E}|\approx0.2$--0.3, and the lensed pulsator then beats a neighbor with parallax by 35. The parallax meets our rule for quotation, but with the peak unobserved and no Einstein radius we give no mass.
+
+\subsection{Coverage in other surveys}
+\label{sec:atlas}
+Neither ZTF nor ASAS-SN helps with the events of Table~\ref{tab:events}. ZTF has no usable light curve at any of their positions. ASAS-SN lists four of the seven positions within $16''$, and the sources there are blends of brighter neighbors, 4--15$''$ away. 
+
+ATLAS \citep{Tonry2018} does. Its forced photometry \citep{Smith2020, Shingles2021} shows the 2024 event of DSCT-04646 in both filters, with 8 nights in $c$ and 10 in $o$ within $\tE$ of the peak. With $t_0$, $\tE$ and $u_0$ fixed to the KMTNet values, a lens improves the fit by 77 in $c$ and 78 in $o$. The source fluxes are $12.9\pm1.5$ and $51.0\pm5.8$~$\mu$Jy, or $c=21.1$ and $o=19.6$. This confirms the event with an independent survey, but the precision is too low for a useful color test. For RRLYR-29501 the improvement is 13 in $c$, which is marginal, and there are no $o$ data near the peak. For RRLYR-23912 the improvement is 24 in $c$, with four nights near the peak, and the source flux is $15.3\pm3.1$~$\mu$Jy. The same fit at eight false peak dates improves by at most 6. This supports the 2018 event, but the $o$ data are too noisy to show it (improvement of 3).
+
+\subsection{Rejected events}
+RRLYR-05506 brightened by 0.36~mag in 2002. A lensed pulsator is preferred to a lensed neighbor, with or without Blazhko sidebands and a period change. A smooth brightening fits equally well ($\dL=-0.2$; $-3$ with Blazhko terms), and there are no $V$ data in the event. It also narrowly fails rule 5: the MOA light curve contains an excursion of 115.5 against a limit of 112.6, although larger negative excursions in the same data point to systematics. We drop it.
+
+Two more events belong to neighbors. In DSCT-03534 (KMT-2018-BLG-2073) the pulsation is not magnified, and a lensed neighbor is preferred by 466 in a white-noise fit. In RRLYR-08624 a brightening in 2006 June is likewise due to an unresolved faint star, preferred by 1029.
+
+\section{False positives}
+\label{sec:false}
+\subsection{Lensed neighbors}
+We added lensed constant neighbors, with 0.1 to 3 times the flux of the pulsator, to 480 real light curves and passed them through the search and rules 1--3. Of these, 238 were detected (rule 1) and none was accepted as a lensed pulsator (95\% upper limit 1.3\%).
+
+\subsection{Changes in obscuration}
+\citet{Hajdu2026} found that about 0.9\% of bulge RR Lyrae stars change their mean magnitude, with colors that suit dust. Dust dims the star and its pulsation together, as a lens magnifies them together, so rules 1 and 2 cannot reject it. The stars named in that paper include none of ours, though its search covered only RRab stars in 2010--2017 and so could not have found every one.
+
+Three things separate our events from that population. First, the changes found there are at most 0.26~mag in $I$ and typically below 0.1~mag, while our accepted events reach 0.7 to 2.3~mag. Second, the $V$ to $I$ ratio excludes standard dust in all four confirmed events. A few of their stars show nearly gray changes, which this test would not exclude. Blending could also hide a dust color, because light that is not dimmed dilutes the two bands differently. A blend of the same color as the star does not help, since it raises the ratio for standard dust from 1.8 to about 1.9. To bring that ratio within $3\sigma$ of the observed one, the blend must be bluer in $V-I$ than the star by at least 1.8~mag for 23912, if it supplies a fifth of the $I$ light, and 1.5~mag if it supplies 35\%. The limits are 1.7~mag for 29501 and 3.6~mag for 14277, with blends as bright as the measured shares allow at $3\sigma$. Such a blue star in front of the dust is unlikely, but the test is weaker for 23912 and 29501 than the quoted errors suggest. Third, the shapes and the flat baselines favor a lens. We simulated 1,920 smooth brightenings in real light curves. Each multiplies the flux of the star, pulsation included, by an asymmetric Gaussian in magnitudes, with a uniform amplitude of 0.1--1~mag, a width of 8--120~d (uniform in its logarithm) and a ratio of falling to rising width with a scatter of 0.4 in its logarithm. Of the 1,169 that were detected, three passed rules 1--3 (0.3\%, or less than 0.7\% at 95\% confidence). Of the 1,246 injected with more than 0.4~mag, two passed (less than 0.5\%). If 0.9\% of the 83,524 light curves have such a change, and fewer than 4\% of the changes exceed 0.4~mag (none of the 72 published examples does), we expect about 0.05 false acceptances above that amplitude, and fewer than 0.15 with the 95\% limit on the pass fraction. Both numbers assume that the published amplitudes, and our simulated shapes, represent the population.
+
+\section{Rate}
+\label{sec:rate}
+\subsection{Search efficiency}
+We injected lensed-pulsator events into light curves drawn at random from each survey, 960 per survey and one event per light curve. The impact parameter $u_0$ is uniform between 0.01 and 1, the peak time is uniform over the span of the light curve, and $\tE$ is log-normal (median 22~d, width 0.75 in $\ln\tE$; assumed). Each event was passed through the first-stage search and the fits, and weighted by the event rate of its star times the span of its light curve (Figure~\ref{fig:eff}). With this weight, $0.39\pm0.02$ of OGLE-III and $0.47\pm0.03$ of OGLE-IV events pass rules 1--3, where the errors come from bootstrap samples of the injections. Rule 2 removes the most events, because we cannot tell which star was lensed when the pulsation is faint or sparsely sampled. In 720 of the 960 events per survey we also tested rule 5 and the requirement of three points within $\tE$ of the peak. Rule 5 removed none of the 484 that passed rules 1--3, and the other requirement removed three. Rule 4 was not simulated. Because the $V$ to $I$ ratio is not corrected for blending, a neighbor of another color can move a true event away from 1. For a neighbor that supplies up to half of the light and differs by 0.5~mag in color, 90\% of the ratios lie at 0.81--1.17, so rule 4 can reject true events whose ratio is measured to better than about 0.05. It rejected none here, but the expected number below is an upper limit in this respect.
+
+\subsection{Expected and observed numbers}
+We assign each star the event rate per source of the nearest OGLE-IV field of \citet{Mroz2019}, or a fit in $|l|$ and $|b|$ outside those fields, and multiply by the time span of its light curve. This gives 1.43 events with $u_0<1$ in the OGLE-III sample and 3.10 in OGLE-IV. After efficiency we expect $0.56\pm0.03$ and $1.46\pm0.08$, or $2.02\pm0.09$ in total, where the errors reflect the number of injections only.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\iftwocol\columnwidth\else0.62\textwidth\fi]{figures/efficiency.pdf}
+\caption{Fraction of injected lensed-pulsator events recovered after each stage, against Einstein timescale. Fractions are not weighted by event rate.\label{fig:eff}}
+\end{figure}
+
+The same fits were run on all 733 first-stage survivors, of which two OGLE-IV fits failed. In OGLE-III one light curve passes rules 1--3, that of 04308. In OGLE-IV four pass: 14277, 29501, RRLYR-02330 and RRLYR-65530. RRLYR-02330 changes its mean level abruptly and fails rule 5. The fit to 65530 collapses to $\tE=0.02$~d on a single outlier with no other data inside the event. We reject it for that reason, which our rules did not anticipate, by requiring three points within $\tE$ of the peak. The other three have 21--84. The simulated events were held to the same requirement. The search therefore finds three events, one of them a candidate. The probability of three or more when 2.02 are expected is 0.33, and the 68\% Poisson interval for three events is 1.4--5.9. The two confirmed events alone (0.7--4.6) agree as well.
+
+The other three events came from lists with different and unmeasured selection, and take no part in this comparison.
+
+\subsection{Dependence on source distance}
+\label{sec:model}
+The published rates describe typical bulge sources. For stars in front of or behind the bulge we use a simple model of the disk and bar. It gives an optical depth of $2.5\times10^{-6}$ at $l=1^\circ$, $b=-2^\circ$ for a source at 8.5~kpc, near the measured value of about $2\times10^{-6}$ \citep{Mroz2019}. The event rate of a source is proportional to the integral of $\rho\,[s(D_S-s)/D_S]^{1/2}$ over lens distance $s$, if the speed of the lens relative to the line of sight from observer to source is the same at all lens and source distances (assumed). It rises more slowly with $D_S$ than the optical depth does. For 15613 and 23912 the rate is 2.7 and 3.0 times that of a star at 8.2~kpc in the same direction, while the optical depth is 5.4 and 5.9 times as large. We tested the assumption with the velocities of Section~\ref{sec:lenses} for the lenses, the motion of the Sun, and sources that belong to the bar or, beyond 4~kpc from the center, to a halo without rotation and with a dispersion of 110~km~s$^{-1}$ (assumed). The mean relative speed is then higher for distant sources, by 7--18\% in these two directions. The ratios become 3.0--3.1 for 15613 and 3.2--3.6 for 23912.
+
+We applied this ratio to each of the 33,648 cataloged RR Lyrae stars with $V$ and $I$ magnitudes, on top of its published field rate. The expected number of accepted events falls by about a tenth, to about 1.8, because many stars lie in front of 8.2~kpc. Only about 0.06 of them would be on stars beyond 20~kpc.
+
+\section{Other searches}
+\label{sec:other}
+We ran the same search on 16,270 RR Lyrae stars and Cepheids in ZTF and ASAS-SN, and on 57,127 OGLE light curves of such stars in the Magellanic Clouds and the disk. No pulsator was lensed, where 0.2 events are expected (Appendix~\ref{sec:allsky}). A search of 62,553 OGLE light curves of Miras also found none, but it would recover only about 2\% of events (Appendix~\ref{sec:lpv}). It showed that at least 20 listed microlensing events coincide with ordinary Mira maxima. Several known events have low-amplitude giants as sources, but proving that the giant itself was lensed needs difference-image centroids.
+
+
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Measured blending and distances}
+\emph{Blending.} The fractional pulsation amplitude measured in the magnified flux is that of the source alone. Dividing the baseline amplitude by it gives the source's share of the baseline light. The OGLE light curves give $1.005\pm0.020$ for 14277, and $1.01\pm0.11$ for 29501. For 23912 the three KMTNet sites give 0.74, 0.82 and 0.83, so about a fifth of the light belongs to something else if the OGLE measurement includes the same neighbors (assumed). The released OGLE light curve ends before the event, so the share cannot be measured on the OGLE scale. For 15613, MOA amplitudes must first be scaled to $I$. The scaling of 0.88 found for 14277 gives a share of $0.88\pm0.05$. The three KMTNet sites scatter from 0.70 to 1.15 for 29501, more than their formal errors, so the systematic error of a single site is 10--20\%.
+
+\emph{Distance.} We use the $M_I$ and $M_V$ relations of \citet{Catelan2004}, assuming $\log Z=-2.6\pm0.3$ and $A_I/E(V-I)=1.1$--1.5, a range intended to span the bulge values \citep{Nataf2013}. The distances are $7.7\pm0.7$~kpc for 14277, $10.2\pm1.2$ for 29501, $29.0\pm1.3$ for 15613, $25.4\pm2.5$ for 23912 and $13.2\pm1.1$ for the candidate 04308. If a fifth of the OGLE light of 23912 is blended light of similar color, it moves to about 28~kpc.
+
+The distances of \citet{Prudil2025}, who fit near-infrared and optical magnitudes with an independent calibration, are 8.5, 9.1, 26.2, 28.2 and 13.6~kpc in the same order. The two sets agree within 2.2 of our standard errors for every star.
+
+\emph{Timing.} The light-travel delay from the lens is of order 20~$\mu$s per solar mass, against timing errors of tens of seconds or more. Pulsation timing cannot weigh the lens.
+
+\subsection{Spectra and proper motions}
+\label{sec:spectra}
+We searched for spectra of the six stars. None is in the BRAVA-RR sample of RR Lyrae stars \citep{Kunder2020}, APOGEE DR17 \citep{Abdurrouf2022} or GALAH DR3 \citep{Buder2021}, and none was the target of a spectrum in the ESO, Keck, \emph{Hubble} or \emph{Webb} archives. A star observed as part of a multi-object field could have been missed in the archives. The Gemini archive requires a login and was not searched. SPHEREx \citep{Bock2026} observed all of these fields, but its pixels are $6\farcs2$ wide. From VVV photometry \citep{Minniti2010} the pulsators supply 3--21\% of the light in such a beam, too little for a useful spectrum.
+
+Gaia DR4 \citep{Gaia2016, DeAngeli2026} contains low-resolution BP/RP spectra of every star except 23912. Each has at most two coefficients per band above $5\sigma$, so they give a color and not a velocity or a metal abundance. Of the lensing events, only those of 29501 and 23912 fall within the DR4 observations. One Gaia epoch of 29501 lies inside its event, 44~d after the peak. Its $G$ flux is $1.14\pm0.05$ times the value expected from the pulsation, against 1.15 for the lens model.
+
+The Gaia proper motions \citep{Hernandez2026} are more useful (Table~\ref{tab:bayes}). They decide the membership of 15613 (Section~\ref{sec:behind}) and constrain the lenses. The star 23912 has no clear Gaia counterpart. Four sources of $G=20.0$--20.9 lie $0\farcs8$--$1\farcs4$ from its OGLE position, so its unmagnified light may come from neighbors.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Sources with Gaia DR4 proper motions and the lenses they imply.}
+\label{tab:bayes}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{3}{c}{Source} & \multicolumn{5}{c}{Lens} \\
+Star & [Fe/H] & $\mu_{\alpha*}$ & $\mu_\delta$ & Mass & $D_L$ & $\mu$ & Separation & $P(D_L>8.2)$ \\
+ & & (mas yr$^{-1}$) & (mas yr$^{-1}$) & ($M_\odot$) & (kpc) & (mas yr$^{-1}$) & 2027.0 (mas) & \\
+\midrule
+RRLYR-14277 & $-1.5$ & $-3.11\pm0.06$ & $-5.57\pm0.05$ & 0.22--0.71 & 4.5--7.0 & 3.3--6.3 & 44--86 & 0.01 \\
+RRLYR-29501 & $-1.7$ & $-4.79\pm0.16$ & $-6.01\pm0.13$ & 0.27--0.77 & 4.8--7.8 & 3.3--7.2 & 34--75 & 0.08 \\
+RRLYR-15613 & $-1.8$ & $-2.56\pm0.16$ & $-1.31\pm0.13$ & 0.19--0.77 & 6.4--9.1 & 4.0--7.3 & 70--130 & 0.36 \\
+RRLYR-23912 & $-2.0$ & \ldots & \ldots & 0.19--0.73 & 6.6--9.6 & 3.9--7.2 & 33--62 & 0.46 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.97\textwidth}{\footnotesize Metallicities are photometric \citep{Prudil2025} and proper motions are from Gaia DR4 (both published). Lens values are derived here, using the mean of the two distance estimates (for 15613 the distance of M54), and are central 68\% ranges. $\mu$ is the relative proper motion of lens and source. For 23912 we assume the mean motion of seven RR Lyrae stars at 21--34~kpc in the same field, $(-1.7, -2.1)$, with a scatter of 1~mas~yr$^{-1}$.}
+\end{table*}
+
+\subsection{The lenses}
+\label{sec:lenses}
+The lens and its source are unrelated stars that happen to align, and the lens is visible only as extra light that is not magnified. In 14277 the blending measurement leaves at most 3.6\% of the light for the lens and all other stars (95\% confidence, formal error only). The lens is then fainter than $I=20.2$. With the full extinction of the source, a main-sequence lens \citep{Pecaut2013} is less massive than about $0.9\,M_\odot$ if it lies at 5.5~kpc, the median of our Galactic model, and $1.0\,M_\odot$ at 6.7~kpc. White dwarfs, neutron stars and black holes remain allowed. In 23912 the unmagnified fifth of the light, if it applies to the OGLE magnitude, has $I\approx21.0$, which a lens of about $0.8\,M_\odot$ could supply. A neighbor could too.
+
+The measured $\tE$, source distance and source motion constrain the lens further. We draw lenses from the disk and bar of Section~\ref{sec:model}, with disk rotation of 230~km~s$^{-1}$ and a velocity dispersion of about 100~km~s$^{-1}$ in the bar (all assumed), and weight them by event rate. The mass function is a broken power law, $dN/dM\propto M^{-0.3}$ at 0.03--$0.08\,M_\odot$, $M^{-1.3}$ up to $0.5\,M_\odot$ and $M^{-2.3}$ above \citep{Kroupa2001}. Stars born with 1--8, 8--20 and 20--$100\,M_\odot$ are replaced by white dwarfs of $0.6\pm0.12$, neutron stars of $1.4\pm0.1$ and black holes of $8\pm2\,M_\odot$ (assumed). Main-sequence brightnesses are those of \citet{Pecaut2013} for solar metallicity. The lenses are most likely stars of about $0.5\,M_\odot$ (Table~\ref{tab:bayes}), and about one in five would be a white dwarf. The masses depend mostly on the assumed mass function. The proper motions depend mostly on the data and the velocities.
+
+Imaging can decide. The lenses and sources separate by 3--7~mas~yr$^{-1}$, and by the start of 2027 they should be 30--130~mas apart, most for 15613. The \emph{Hubble Space Telescope} resolved a lens from its source about nine years after the event MACHO-95-BLG-37 \citep{Kozlowski2007}. A measured separation gives the relative proper motion $\mu$ and, approximately, the angular Einstein radius $\theta_{\rm E}=\mu\tE$. Imaging gives a heliocentric motion, while $\tE$ refers to the motion seen from Earth during the event. The two are related by $\boldsymbol{\mu}_{\rm hel}-\boldsymbol{\mu}_{\rm geo}=\pi_{\rm rel}\,\boldsymbol{v}_{\oplus,\perp}/{\rm au}$, where $\pi_{\rm rel}$ is the relative parallax of lens and source and $\boldsymbol{v}_{\oplus,\perp}$ is the velocity of the Earth on the sky at the peak, 17--24~km~s$^{-1}$ (3.6--5.0~au~yr$^{-1}$) for the four events. This vector has a length of 0.1--0.6~mas~yr$^{-1}$, or 1--15\% of $\mu$. The change in the size of $\mu$ is at most that and depends on the directions. It must be corrected when a separation is measured. With $\mu$ in the frame of the event, the mass is
+\begin{equation}
+M=\frac{\theta_{\rm E}^2}{\kappa\,{\rm au}\,(1/D_L-1/D_S)},\qquad \kappa=8.14~{\rm mas}\,M_\odot^{-1},
+\end{equation}
+where $D_L$ and $D_S$ are the distances of lens and source. The pulsation fixes $D_S$, and the brightness of the lens supplies a second relation between $M$ and $D_L$. A lens that stays invisible after the stars have separated would be a candidate remnant, although a faint red dwarf could also escape detection.
+
+RRLYR-15613 is the best target. Its event is the oldest, and its source is faint ($K\approx16.8$). If the lens is a main-sequence star, the model gives $K=18.9$--22.5 (68\% range), or 2--6~mag fainter than the source. For 14277 and 29501 the difference is 4--7~mag. We assume that adaptive optics on an 8--10~m telescope detects a lens more than 80~mas from its source and less than 5~mag fainter in $K$. The probability of detection in 2027 is then 0.58 for 15613, 0.12 for 14277, 0.07 for 29501 and 0.01 for 23912. By 2035 it is 0.62, 0.27, 0.33 and 0.51. For a 30--40~m telescope, with assumed limits of 25~mas and 6~mag, it is about 0.7 for 15613 and 23912 and 0.5 for the other two. These values depend on the assumed mass function and limits, and we have not simulated an instrument. We found no pointed high-resolution image of any of these stars in the Keck, ESO, \emph{Hubble} or \emph{Webb} archives.
+
+\subsection{Companions of the sources}
+In the same model the Einstein radius projected onto the source is 2--7~au for 14277 and 29501 and 10--20~au for 15613 and 23912. A companion well inside this radius is magnified with the pulsator, and one near it would distort the light curve. One far outside stays unmagnified. For 14277 the limit above means that any wide companion is fainter than $M_I\approx4$, which excludes a giant or another horizontal-branch star but not a main-sequence star or white dwarf. We therefore fitted each event with a second source and, separately, with a second lens \citep[computed with VBMicrolensing;][]{Bozza2010, Bozza2018, Bozza2025}. The second source has constant flux and all bodies are at rest during the event (assumed). We searched 960 and 880 grid models per event and refined the best four of each. We require an improvement in $-2\ln L$ of 25 for a detection. We call a companion with given separation, ratio and orientation excluded if the best fit that includes it, with $t_0$, $\tE$, $u_0$ and all fluxes free, is worse than the single model by more than 25. This is a fixed cut and not a confidence region. We used KMTNet images with a stellar profile narrower than 5.5~pixels ($2\farcs2$).
+
+No event needs a second source or lens (Table~\ref{tab:comp}). Without the cut on image quality 29501 prefers a faint second source by 68, but nearly all of this comes from one night of poor seeing at one KMTNet site, and an OGLE measurement during the same night shows no excess. With that night removed the improvements are 18 and 21. The unrestricted fit to 15613 improves by 51 for a second source 2,000 times brighter than the pulsator and 26 Einstein radii away, which is unphysical. Its light varies almost linearly in time, and adding a linear drift of the MOA baseline to the single model gains a similar 60. Table~\ref{tab:comp} therefore limits the second source to $q_F\le3$ and separations of 0.05--6 Einstein radii, where the gain is 8.
+
+A companion as bright as the pulsator, such as another horizontal-branch star, is excluded for at least three quarters of the orientations over projected separations of about 0.4--9~au (14277), 2--8~au (29501), 2--27~au (15613) and 3--26~au (23912), for the median Einstein radii of our lens model. One with 0.3 of its light is excluded over a narrower range. We repeated the second-source fits with both stars on circular orbits (total mass $1.2\,M_\odot$, one random phase and inclination per orientation). For $q_F=1$ the ranges become about 0.5--12, 3--8, 2--38 and 4--26~au. Motion therefore weakens the limits below 1~au for 14277 and below 3~au for 29501, and changes the others little. For 29501 the coverage within this range is uneven, 60--95\% of orientations. Main-sequence and white-dwarf companions, which are more likely for RR Lyrae stars, would have a few percent of the light or less, and these data do not test them. For the lenses, a companion with a tenth of the primary's mass is excluded near the Einstein radius in every event.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Limits on companions of the sources and lenses.}
+\label{tab:comp}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Second source} & \multicolumn{3}{c}{Second lens} \\
+Star & Gain & $q_F=0.3$ & $q_F=1$ & Gain & $q=0.01$ & $q=0.1$ \\
+\midrule
+RRLYR-14277 & 14 & 0.2--1.7 & 0.1--2.5 & 14 & 0.8--1.3 & 0.4--2.6 \\
+RRLYR-29501 & 18$^{a}$ & \ldots & 0.4--1.7 & 21$^{a}$ & \ldots & 0.6--1.3 \\
+RRLYR-15613 & 8 & 0.1--0.8 & 0.1--1.7 & 5 & 0.6--1.6 & 0.3--3.3 \\
+RRLYR-23912 & 8 & 0.4--0.8 & 0.2--1.7 & 11 & 1.0 & 0.5--2.0 \\
+DSCT-04646 & 5 & 0.1--1.7 & 0.1--2.5 & 7 & 0.5--2.0 & 0.3--3.3 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.97\columnwidth}{\footnotesize All values are derived here. Gain is the largest improvement in $-2\ln L$ over a single source and lens for $q_F\le3$ and separations below 6; none reaches our threshold of 25. Excluded means worse than the single model by more than 25 for bodies at rest. The other columns give the separations, in Einstein radii, at which a companion with flux ratio $q_F$ or mass ratio $q$ is excluded for at least three quarters of 16 orientations. The grid spacing in separation is a factor of 1.4 for sources and 1.3 for lenses. $^{a}$With one night of poor seeing removed (see text).}
+\end{table}
+
+\subsection{Sources behind the bulge}
+\label{sec:behind}
+Two of the four lensed RR Lyrae stars lie at or beyond about 25~kpc (Figure~\ref{fig:dist}). The Sagittarius dwarf galaxy is at a similar distance, $26.7\pm1.3$~kpc for its cluster M54 \citep{Hamanowicz2016}, and its RR Lyrae stars are seen through bulge fields \citep{Kunder2009, Soszynski2014}. In the region around 15613 ($l=4.7^\circ$, $b=-4.3^\circ$) our distances show the galaxy as a distinct excess at 22--30~kpc, and the motion of 15613 indicates that it is a member. We took Gaia DR4 proper motions of 108 RR Lyrae stars within $2^\circ$ of it that \citet{Prudil2025} place at 21--34~kpc. They form a compact group at $(-2.65, -1.14)$~mas~yr$^{-1}$ with a scatter of 0.26, on a broad background with a scatter of 2.4. 15613 is 0.2~mas~yr$^{-1}$ from the center, and the mixture gives a membership probability of 0.998 from the proper motion. It stays above 0.99 in 40 bootstrap samples and when the errors of 15613 are tripled, and is 0.94 if only a fifth of such distant stars belong to the galaxy (the fit gives 0.88). RR Lyrae stars of the bulge in this field scatter by 3~mas~yr$^{-1}$ around $(-2.6, -5.8)$. The source of MOA-2009-BLG-135 is therefore a star of another galaxy, most likely lensed by an object in the Milky Way. The number of its RR Lyrae stars in this field implies a stellar surface density of 0.5--3.5~$M_\odot$~pc$^{-2}$, for $(1.5$--$10)\times10^4\,M_\odot$ of stars per RR Lyrae star (assumed). Lenses in Sagittarius itself then have an optical depth of at most $10^{-9}$, against $8\times10^{-6}$ for the Milky Way. 
+
+This probability rests on the proper motion alone, and the Gaia parallax of 15613 disagrees with it. At $1.00\pm0.26$~mas it is $3.8\sigma$ from the 0.04~mas expected at the distance of Sagittarius. The counterpart is secure, because Gaia finds the same pulsation in it (an RRab star with a period of 0.710233~d). An RR Lyrae star of this brightness cannot be nearby, so the parallax must be wrong whether or not the star is a member. The quality indicators do not show why: the renormalized unit weight error is 1.01, there is no excess noise, and the source is not marked as blended. Of the 108 comparison stars four have parallaxes at least as significant, and all four move with Sagittarius to within 0.7~mas~yr$^{-1}$, so such errors need not spoil the motions. If we impose the true parallax, the correlations between parameters shift the motion to $(-2.77,-1.48)$ and the probability becomes 0.996. If we also enlarge all errors 3.8 times, so that the parallax would be a $1\sigma$ deviation, it is 0.992. A radial velocity would be an independent test.
+
+23912, at $b=+3.7^\circ$, is on the far side of the plane from the main body, where only a weak excess is seen, and may instead be a halo star. A radial velocity or proper motion would decide.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\iftwocol\columnwidth\else0.62\textwidth\fi]{figures/distance.pdf}
+\caption{Distances of cataloged RR Lyrae stars with $V$ and $I$ data at $|l|<8^\circ$, $|b|<6^\circ$, with the four lensed stars marked (line heights are arbitrary). Distances assume a single metallicity and reddening law. The band shows the published distance of M54.\label{fig:dist}}
+\end{figure}
+
+\citet{Cseresnjes2001} predicted that Sagittarius sources would contribute to bulge surveys, increasingly so away from the plane, and that recognizing them would reduce the degeneracy in lens mass. Our data show a hint of an excess. With the rates of Section~\ref{sec:model}, stars beyond 20~kpc carry 4.2\% of the summed event rate of the cataloged RR Lyrae stars, or 3.3\% after the efficiency of our search. If all four events had been drawn from the catalog in this way, two or more would fall on such stars with probability 0.010 or 0.006. These values are illustrative, because two of the four came from event lists whose selection we have not modeled. Changing the distance limit (18--24~kpc), metallicity, extinction law and lens speeds, or scaling with optical depth instead of rate, gives 0.003 to 0.03. With the full relative velocities the two values are 0.014 and 0.009. For the measured $\tE$ and source motions, 36\% and 46\% of the lenses of 15613 and 23912 lie beyond 8.2~kpc (Table~\ref{tab:bayes}), where they could belong to the far side of the bar and disk. We also noticed the pattern after the fact, so it is suggestive only. It could be chance, or the model could miss lenses or sources at large distance.
+
+The increase with distance is itself a prediction. Events on bulge stars sample lenses only as far as the bulge, while RR Lyrae stars at known distances can trace the optical depth from about 5 to 30~kpc in one direction. Four events cannot measure this, but a larger sample could compare near and far sources.
+
+\subsection{Prospects}
+The events are alerted while they are in progress, and a source magnified by 8 to 10, as 15613 and DSCT-04646 were, is 2.3--2.5~mag brighter. Spectra taken near the peak have given detailed abundances of dwarf stars in the bulge \citep{Bensby2017}. For a pulsator they would add metallicity, which sharpens the distance, and velocity, which would test membership in Sagittarius. The microlensing survey of the \emph{Roman Space Telescope} \citep{Penny2019} will observe bulge fields with the resolution to follow the separation of lens and source.
+
+The cataloged RR Lyrae stars should produce about 0.5 events per year with $u_0<1$, and the $\delta$~Scuti stars about 0.1, before any efficiency is applied. A larger sample therefore depends on checking alerts against variable-star catalogs as they are issued. KMTNet, for example, lists KMT-2018-BLG-2535 only as a ``possible'' event.
+
+\section{Conclusions}
+\label{sec:conclusions}
+Four RR Lyrae stars and one $\delta$~Scuti star toward the Galactic bulge were microlensed. Their pulsation is magnified with their light, so the pulsators themselves are the sources. Each event comes with a measured source flux, and the RR Lyrae stars also with a distance. This makes them useful in ways that most events are not.
+\begin{enumerate}
+\item \emph{The Galaxy in depth.} The RR Lyrae sources lie from 8 to 29~kpc. Two are at 25--29~kpc. The proper motion of 15613 makes it a member of the Sagittarius dwarf galaxy (probability 0.998), so an object that is most likely in the Milky Way lensed a star of another galaxy. In our model these two have five to six times the optical depth and about three times the event rate of a star at 8.2~kpc. Two such stars among four would still be unlikely (probability about 0.01 if all were selected alike), but the sample is mixed and we noticed this after the fact. Between a third and a half of the lenses of such stars should lie on the far side of the Galaxy. Pulsating sources can therefore probe lenses that events on bulge stars do not reach.
+\item \emph{The lenses.} A main-sequence lens in 14277 is below about $0.9\,M_\odot$ for a typical lens distance. The lenses are most likely stars of about $0.5\,M_\odot$, and those of the RR Lyrae stars should now be 30--130~mas from their sources. Imaging, together with the known source distances, could give masses for luminous lenses and identify candidate remnants. The best target is RRLYR-15613, with a probability of about 0.6 that adaptive optics on a large telescope would show its lens now.
+\item \emph{The sources.} The projected Einstein radii of 2--20~au match or exceed the separations of known RR Lyrae binaries, so lensing offers an independent test for companions. No event needs a second source or a second lens. For the RR Lyrae stars this excludes most companions as bright as the pulsator within several au, but not the main-sequence and white-dwarf companions that are more likely.
+\item \emph{The sample.} One event was published before and one was flagged by OGLE. We identify the other three pulsators as the sources of known events. RRLYR-15613 has no color data in the event, and we accept it on an argument made after our rules were fixed. RRLYR-04308 is a candidate for an unreported event in 2004. The direct search agrees with the number expected from published event rates.
+\item \emph{Other searches.} We find no event among 16,270 stars in ZTF and ASAS-SN and 57,127 OGLE light curves outside the bulge, where 0.2 are expected, and none among 62,553 OGLE light curves of Miras, where our search would recover only about 2\%. At least 20 listed microlensing events coincide with ordinary Mira maxima.
+\end{enumerate}
+The RR Lyrae stars already cataloged toward the bulge should produce about one event with $u_0<1$ every two years, before losses. Checking each alert against catalogs of variable stars would find them while they can still be observed.
+
+\begin{acknowledgments}
+This work rests on the public data of the OGLE, MOA and KMTNet collaborations. OGLE discovered the variability of every star discussed here and first reported RRLYR-14277 and RRLYR-29501 as microlensed. This research has made use of KMTNet public data, of ZTF and ASAS-SN light curves, of ATLAS forced photometry, of Gaia DR4, of VVV, of the NASA Exoplanet Archive, which is operated by the California Institute of Technology under contract with NASA, and of SciX. The analysis code and this draft were prepared with the assistance of Claude (Anthropic). The code, fit results and simulation results are available at \url{https://github.com/guillochon/lensed-pulsators}.
+\end{acknowledgments}
+\facilities{OGLE, KMTNet, MOA:1.8m, PO:1.2m (ZTF), ASAS-SN, ATLAS, Gaia, Exoplanet Archive, IRSA}
+
+\software{Astropy \citep{Astropy2022}, celerite2 \citep{ForemanMackey2017}, Matplotlib \citep{Hunter2007}, NumPy \citep{Harris2020}, SciPy \citep{Virtanen2020}}
+\appendix
+\section{Search beyond the bulge fields}
+\label{sec:allsky}
+\subsection{Sample and light curves}
+We applied the search of Section~\ref{sec:selection} to RR Lyrae stars and Cepheids outside the bulge fields. The target lists for ZTF and ASAS-SN come from the Star SETI project (J.~Guillochon, in preparation), which matched the RR Lyrae stars \citep{Clementini2026} and Cepheids \citep{Ripepi2026} of Gaia DR4 to both surveys. We read the light curves cached by that project. We also searched OGLE-IV light curves of 47,036 RR Lyrae stars and 8,555 Cepheids in the Magellanic Clouds and 1,536 Cepheids in the disk.
+
+Microlensing is rare away from the bulge, so we first estimated the event rate of every ZTF and ASAS-SN target from the model of Section~\ref{sec:model}, with distances from the period--luminosity relations and mean timescales of 26~d toward the bulge and 45~d elsewhere (assumed). We then read the light curves in order of expected rate. ZTF files were still being unpacked, in an order unrelated to sky position, and we froze the list of searched stars on 2026 December 27. The searched stars carry 58\% of the total expected rate for the ZTF list and 61\% for the ASAS-SN list. They are 16,270 distinct stars.
+
+\subsection{Selection}
+The first stage and rules 1--3 are those of Section~\ref{sec:selection}, with a separate pulsation curve for each filter and an offset for each ZTF field or ASAS-SN camera. We used the median of each ASAS-SN visit. We added one requirement after seeing the ASAS-SN results: at least three nights within $\tE$ of the peak, $\tE>1$~d, and $-2\ln L$ per point below 2. We applied it to the simulated events too, of which it removed one of 134.
+
+The surveys cannot confirm that the pulsator is the lensed star from position alone, because ASAS-SN pixels are $8''$ across. Rule 2 does this from the pulsation.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Searches beyond the bulge fields.}
+\label{tab:allsky}
+\begin{tabular}{lrrccc}
+\toprule
+Survey & Stars & Star-years & $N(u_0<1)$ & Efficiency & Expected \\
+\midrule
+ZTF & 12731 & 93818 & 0.70 & $0.19\pm0.02$ & 0.13 \\
+ASAS-SN & 3964 & 42493 & 0.35 & $0.17\pm0.02$ & 0.06 \\
+OGLE LMC & 44465 & 259110 & 0.019 & $0.19\pm0.03$ & 0.004 \\
+OGLE SMC & 11126 & 65024 & 0.008 & $0.13\pm0.03$ & 0.001 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.97\columnwidth}{\footnotesize All values are derived here, except that the Magellanic rates per star are those of \citet{Mroz2024, Mroz2025}. $N(u_0<1)$ is the number of events before efficiency. Efficiencies are from 480, 240, 160 and 120 injected events. Those for ZTF and ASAS-SN are weighted by expected rate. We found no event in any row. The 1,536 disk Cepheids, with 0.01--0.06 events expected before efficiency, also gave none.}
+\end{table}
+
+\subsection{Result}
+We found no lensed pulsator (Table~\ref{tab:allsky}). In ZTF, 182 stars pass the first stage and none passes rules 1--3. In ASAS-SN, 180 pass the first stage and 12 pass rules 1--3. Nine of the 12 rest on a single night. The other three show scattered bright epochs that crowd into the most recent seasons, which is not the shape of a lens. In the Magellanic Clouds and the disk, 281 light curves pass the first stage and none passes the tests.
+
+About 0.20 events are expected in total, so finding none has a probability of 0.82 and does not constrain the lens population. The 95\% upper limit on the rate is 15 times the model. False positives are rare here too: of 720 simulated events on neighbors one was accepted, and of 720 simulated smooth brightenings none was.
+
+We also matched 363 events from Gaia DR3 \citep{Wyrzykowski2023} and the OGLE list for the Galactic plane \citep{Mroz2020} to all 253,849 entries of the target lists. No pulsator lies within $3''$. Published ZTF searches \citep{Rodriguez2022, Medford2023, Zhai2025} have not been matched here.
+
+\section{Long-period variables}
+\label{sec:lpv}
+\subsection{Low-amplitude giants}
+We also searched 231,752 OGLE-III long-period variables with the rules of Section~\ref{sec:selection}. They do not work well for these stars. OSARGs pulsate by about 1\%, so a lensed neighbor and a lensed giant usually fit equally well.
+
+Among the OGLE-III stars, seven light curves pass the detection and shape tests with acceptable fits. Six are OSARGs with clear lensing curves; the seventh, a semi-regular variable, is slow, sparsely sampled and not convincing. Five of the six are flagged as events in the catalog remarks of \citet{Soszynski2013}: LPV-060766, 140709, 158792, 165822 and 211236. The sixth, LPV-104545, coincides with the OGLE-II alert 2000-BUL-26. Three further flagged stars, LPV-057214, 106003 and 129987, fail through seasonal gaps or departures from a single point lens; 129987 shows a sharp, asymmetric peak that suggests a binary lens.
+
+The alert positions lie within $0\farcs5$ of an OSARG 46 times where 15.4 are expected by chance, and the matches include OGLE-2017-BLG-1186. A sample of lensed low-amplitude giants therefore exists, but proving that the giant itself was lensed needs difference-image centroids.
+
+Giants are large enough for finite-source effects. We fitted the eight flagged stars with a limb-darkened source \citep{Lee2009}. OGLE-2004-BLG-482 (LPV-140709) has published finite-source modeling \citep{Zub2011}; the OGLE data alone add only $\dL=3$. For LPV-211236 a finite source improves the fit by 40, with $\rho=0.18\pm0.01$, but the fit remains poor ($-2\ln L$ statistic of 1202 for 820 points) and we do not turn this into an Einstein radius. For the others the gain is 10 or less, apart from 129987, where no single-lens model is adequate.
+
+\subsection{Miras}
+\label{sec:miras}
+The cycles of a Mira change from one to the next, so a fixed pulsation curve leaves residuals that mimic events. We therefore describe its magnitude with a Gaussian process that has power at the period and its first two harmonics, a finite coherence time and a slow trend. A lensed Mira adds $-2.5\log_{10}A$ to this curve. A lensed neighbor adds light that is strongest, in magnitudes, when the Mira is faint. We search with fixed templates, refit the process without the suspected window, and apply rules 1--3. We also require five nights within $\tE$ of the peak.
+
+The sample is every OGLE Mira with at least 50 nights of data \citep{Iwanek2022}: 37,541 toward the bulge, with OGLE-III data added where they exist, and 25,012 in the disk. Table~\ref{tab:mira} lists the results. One star passes, LPV-242471, and we reject it. The brightening is the steep rise to an ordinary maximum, and the star does not fall back as a lens requires. We find no lensed Mira.
+
+The efficiency is low, 1.8\% toward the bulge, because the Gaussian process can absorb most events longer than about 20~d and because rule 2 is hard to meet within one cycle. Without rule 2 the efficiency is 10\%, for 0.3 expected events on a Mira, and still no other star passes. Our null result therefore says little about the rate. Of 297 simulated events on neighbors one passed, and none of 300 smooth brightenings did.
+
+Miras do contaminate event lists. Within $1''$ of an OGLE or KMTNet event we find 26 matches with 23 Miras, where 3.6 matches are expected by chance. The light curves cover the event for 21 of the 23. For 20 of them the Mira cycle explains the brightening ($\dL<40$ for adding a lens). OGLE-2002-BLG-080, for example, is a maximum of LPV-025078.
+
+The last star is the reverse case. LPV-241546 is cataloged as a Mira with a period of 154~d, but it is constant in 2016 and 2018 and brightens once, in 2017. It is the published event BLG673.28.27627 \citep{Mroz2019}, for which we recover $\tE=56.9$~d and $u_0=0.35$. A search of the other Miras for a constant star with one lens-shaped brightening leaves 143 candidates, and this one fits best. It has $K=12.9$ in 2MASS, as an ordinary star would, while the other 142 all have $K<10$ and are real Miras seen for only a few cycles.
+
+\subsection{$\delta$ Scuti stars outside the bulge}
+We searched the OGLE $\delta$~Scuti stars of the disk \citep{Soszynski2021} and the Magellanic Clouds \citep{Soszynski2022, Soszynski2023} as in Section~\ref{sec:selection}. Three stars pass the first stage and none passes rules 1--3 (Table~\ref{tab:mira}). For ASAS-SN we took the stars of highest expected rate from its catalog of variable stars \citep{Jayasinghe2018}, and again found none. We could not retrieve ZTF light curves for the Miras and $\delta$~Scuti stars of \citet{Chen2020}, because the archive did not respond. They would add about 0.2 events before efficiency.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Searches of Miras and $\delta$ Scuti stars.}
+\label{tab:mira}
+\begin{tabular}{lrrccc}
+\toprule
+Sample & Stars & Star-yr & $N(u_0<1)$ & Eff. & Exp. \\
+\midrule
+Miras, bulge & 37541 & 273956 & 3.31 & $0.018\pm0.005$ & 0.06 \\
+Miras, disk & 25012 & 133182 & 0.53 & $0.003\pm0.003$ & 0.002 \\
+Miras, ASAS-SN & 1096 & 11871 & 0.07 & $0.010\pm0.006$ & 0.001 \\
+$\delta$ Scuti, bulge & 16375 & 100259 & 2.00 & $0.27\pm0.05$ & 0.53 \\
+$\delta$ Scuti, disk & 7691 & 37219 & 0.05 & $0.05\pm0.02$ & 0.002 \\
+$\delta$ Scuti, LMC & 15115 & 123245 & 0.009 & \dots & $<0.01$ \\
+$\delta$ Scuti, SMC & 2808 & 22864 & 0.003 & \dots & $<0.01$ \\
+$\delta$ Scuti, ASAS-SN & 408 & 4514 & 0.01 & $0.22\pm0.03$ & 0.002 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.97\columnwidth}{\footnotesize All values are derived here. $N(u_0<1)$ is the number of events before efficiency (Eff.) and Exp.\ the number after it. Rates are the field rates of \citet{Mroz2019} for bulge Miras, the rates of \citet{Mroz2024, Mroz2025} for the Magellanic Clouds, and otherwise the model of Section~\ref{sec:model}. Distances use the period--luminosity relations of \citet{Whitelock2008} and \citet{Ziaali2019}; Miras without $K$ photometry are placed at 8.2~kpc (assumed). Efficiencies are from 120 to 600 injected events. We found no event in any row.}
+\end{table}
+%% ---- END BODY ----
+
+\bibliographystyle{aasjournalv7}
+\bibliography{references}
+
+\end{document}
