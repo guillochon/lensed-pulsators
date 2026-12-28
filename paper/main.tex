@@ -79,6 +79,11 @@ MOA alerts issued after 2014 are not covered, because the alert pages were unava
 \subsection{Positional matches}
 Position alone proves little in these fields. Among the MOA microlensing candidates, one RR Lyrae star lies within $0\farcs5$ where 0.16 are expected by chance, judged from shifted positions. In the OGLE and KMTNet lists there are three within $0\farcs5$ against 1.95 by chance, and three $\delta$~Scuti stars against 0.58. None of the pulsators lies within $1''$ of the 3,718 events of \citet{Wyrzykowski2015}. Every match was therefore tested with photometry.
 
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/events.pdf}
+\caption{The five accepted events. Left: magnification in magnitudes after dividing out the pulsation, with the best point-lens model (line). Right: amplitude of the pulsation in flux, relative to baseline, fitted separately in bins of model magnification. A lensed pulsator follows the solid line; a lensed neighbor would leave the pulsation unchanged (dashed).\label{fig:events}}
+\end{figure*}
+
 \subsection{Direct search}
 For each RR Lyrae light curve we divide out a Fourier model of the pulsation and slide point-lens templates with $2\le\tE\le140$~days along the residuals. The strength of a template match is the drop in $\chi^2$ when the template, with free amplitude, is added to the nightly mean residuals. Their errors include a floor of 0.7 times the night-to-night scatter. A first-stage survivor needs a strength above 80 and a brightening above 12\% and three times the residual scatter. The strongest dip must stay below 0.35 of the event's strength, and the strongest brightening more than $4\,\tE+20$~d from the peak below half of it. This leaves 507 OGLE-IV and 226 OGLE-III light curves. The same search left eight of 16,375 OGLE-IV $\delta$~Scuti stars, none of which passes the final tests. It gave no convincing event among 6,679 OGLE-III $\delta$~Scuti stars, 1,326 type II Cepheids, 149 Cepheids and 11,451 disk RR Lyrae stars.
 
@@ -88,26 +93,12 @@ Survivors and matched events are fitted with pulsation alone and with four alter
 The following rules were written down before the correlated-noise fits:
 \begin{enumerate}
 \item \textsc{detect}: lensing beats pulsation alone by $\dL\ge100$.
-\item \textsc{source}: a lensed pulsator beats a lensed neighbor by $\ge25$.
+\item \textsc{source}: a lensed pulsator beats a lensed neighbor by $\ge25$ (see the right-hand panels of Figure~\ref{fig:events}).
 \item \textsc{shape}: a point lens beats the smooth brightening by $\ge10$.
 \item \textsc{color}: the $V$ to $I$ ratio of the brightening in magnitudes agrees with 1 within $3\sigma$ and excludes 1.8, the value for standard dust, at $3\sigma$. The ratio uses the total light and is not corrected for blending.
 \item \textsc{flat}: with the event in the model, no lens template ($\tE=8$--100~d, at least five points within $\tE$) placed more than $2.5\,\tE$ from the peak improves $-2\ln L$ by more than 10\% of the event's own $\dL$.
 \end{enumerate}
 An event passing all five is confirmed. If only rule 3 or 4 cannot be decided it is a candidate; otherwise it is dropped. A parallax is quoted only if it improves the fit by at least 25 in every solution family. No measured lens mass is quoted without a measured angular Einstein radius; the masses in Section~\ref{sec:lenses} are estimates from a Galactic model. After the fits we added one requirement, that at least three points lie within $\tE$ of the peak (Section~\ref{sec:rate}).
-
-\section{Results}
-\label{sec:results}
-Table~\ref{tab:events} lists the outcome and Figure~\ref{fig:events} shows the five accepted events.
-
-\begin{figure*}[t]
-\centering\includegraphics[width=\textwidth]{figures/events.pdf}
-\caption{The five accepted events. Left: magnification in magnitudes after dividing out the pulsation, with the best point-lens model (line). Right: amplitude of the pulsation in flux, relative to baseline, fitted separately in bins of model magnification. A lensed pulsator follows the solid line; a lensed neighbor would leave the pulsation unchanged (dashed).\label{fig:events}}
-\end{figure*}
-
-\subsection{Magnified pulsation}
-The right-hand panels of Figure~\ref{fig:events} show the central evidence. We bin the data by model magnification and, in each bin, fit the pulsation amplitude in flux as a free parameter. A lensed neighbor would leave it at its baseline value. It instead follows the magnification in all five stars, reaching $8.4\pm0.2$ times baseline in 15613 and $7.8\pm0.1$ in DSCT-04646. For 14277 the MOA data, which do not enter Table~\ref{tab:events}, independently give $\tE=32.1\pm0.3$~d and $u_0=0.423\pm0.004$, and prefer the lensed pulsator by 8641.
-
-Parallax improves none of the five by the required 25. The largest gain, 18.5 for the MOA data of 14277, is absent from the OGLE data and is probably seasonal systematics.
 
 \begin{table*}[t]
 \centering
@@ -141,6 +132,20 @@ RRLYR-05506 & RRab & 0.64552 & 16.84 & none matched, 2002 (O) & 2511.6 & $31.5\p
 \parbox{0.97\textwidth}{\footnotesize Types, periods, magnitudes and event names are published values from the catalogs cited in Section~\ref{sec:data}. All other columns are derived here. $t_0$ is HJD$-$2450000. Data: O = OGLE $I$, K = KMTNet $I$, M = MOA red band. $\dL$ is the preference for a lensed pulsator over a lensed neighbor and over a smooth brightening. For OGLE data $\tE$ and $u_0$ assume no blended light. KMTNet and MOA data are difference fluxes, and each site has a free constant that absorbs any blended light. Uncertainties are formal $1\sigma$ values from the frozen noise model. $^{a}$Also MOA-2013-BLG-300; published as a lensed RR Lyrae star by \citet{Soszynski2014}. $^{b}$Flagged as an event in the remarks of \citet{Soszynski2019}. $^{c}$Without parallax; with parallax $\tE=82$--84~d and $|u_0|=0.44$--0.53.}
 \end{table*}
 
+\section{Results}
+\label{sec:results}
+Table~\ref{tab:events} lists the outcome and Figure~\ref{fig:events} shows the five accepted events.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\iftwocol\columnwidth\else0.62\textwidth\fi]{figures/candidates.pdf}
+\caption{The candidate RRLYR-04308 and the dropped star RRLYR-05506, after dividing out the pulsation. For 05506 a smooth brightening fits as well as a lens. The parallax curve is one of two solution families, and runs off the top of the panel in the seasonal gap.\label{fig:cand}}
+\end{figure}
+
+\subsection{Magnified pulsation}
+The right-hand panels of Figure~\ref{fig:events} show the central evidence. We bin the data by model magnification and, in each bin, fit the pulsation amplitude in flux as a free parameter. A lensed neighbor would leave it at its baseline value. It instead follows the magnification in all five stars, reaching $8.4\pm0.2$ times baseline in 15613 and $7.8\pm0.1$ in DSCT-04646. For 14277 the MOA data, which do not enter Table~\ref{tab:events}, independently give $\tE=32.1\pm0.3$~d and $u_0=0.423\pm0.004$, and prefer the lensed pulsator by 8641.
+
+Parallax improves none of the five by the required 25. The largest gain, 18.5 for the MOA data of 14277, is absent from the OGLE data and is probably seasonal systematics.
+
 \subsection{RRLYR-15613 and MOA-2009-BLG-135}\label{sec:15613}
 This event is in the published MOA table, but we found no record of its source as an RR Lyrae star. OGLE-III observations of the field ended more than five years earlier and the star has no OGLE-IV light curve, so the direct search could not find it. It is the most strongly magnified of the RR Lyrae events, with a peak magnification near 10.
 
@@ -152,11 +157,6 @@ We tested this event further because the paper leans on it. We let the pulsation
 This star rose in 2004 and faded in 2005 with its peak hidden in the seasonal gap (Figure~\ref{fig:cand}). It passes rules 1, 2, 3 and 5, including when we add the sidebands of a slow modulation of the pulsation (the Blazhko effect). A single $V$ measurement during the decline shows a brightening of $0.22\pm0.05$~mag, between the 0.15 expected for lensing and 0.26 for dust, so the color test is undecided.
 
 The star did not brighten again. In 1,759 OGLE-IV epochs from 2010 to 2017 the median residual of each season stays within 0.008~mag of zero, which is what a lens predicts. A star behind variable dust might have changed again. No event in the OGLE alert lists lies within $2'$ of the star. ZTF does not reach its declination, and ASAS-SN began after the event.
-
-\begin{figure}[t]
-\centering\includegraphics[width=\iftwocol\columnwidth\else0.62\textwidth\fi]{figures/candidates.pdf}
-\caption{The candidate RRLYR-04308 and the dropped star RRLYR-05506, after dividing out the pulsation. For 05506 a smooth brightening fits as well as a lens. The parallax curve is one of two solution families, and runs off the top of the panel in the seasonal gap.\label{fig:cand}}
-\end{figure}
 
 Parallax improves the fit by 36 and 38 in its two solution families, with $|\pi_{\rm E}|\approx0.2$--0.3, and the lensed pulsator then beats a neighbor with parallax by 35. The parallax meets our rule for quotation, but with the peak unobserved and no Einstein radius we give no mass.
 

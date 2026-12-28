@@ -1,5 +1,6 @@
 """Figure: distances of cataloged RR Lyrae stars and of the lensed ones (data/distance.json, from analysis/figdata_other.py)."""
 import json
+
 import matplotlib.pyplot as plt
 import style
 

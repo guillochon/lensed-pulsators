@@ -1,16 +1,22 @@
 """Figure: light curves and pulsation amplitudes of the five accepted events (data/events.*, from analysis/figdata_events.py)."""
 import json
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 import style
 
 style.apply()
 D = style.HERE / "data"
 z, meta = np.load(D / "events.npz"), json.loads((D / "events.json").read_text())
 col = {"OGLE": style.PALETTE[0], "MOA": style.PALETTE[1], "KMTNet": style.PALETTE[2]}
-A = lambda u: (u * u + 2) / (u * np.sqrt(u * u + 4))
+
+
+def A(u):
+    return (u * u + 2) / (u * np.sqrt(u * u + 4))
+
+
 fig, axes = plt.subplots(5, 2, figsize=(style.PAGE, 6.5), gridspec_kw=dict(width_ratios=[2.3, 1], hspace=0.34, wspace=0.2))
-for (star, (t0, te, u0)), (ax, bx) in zip(meta["par"].items(), axes):
+for (star, (t0, te, u0)), (ax, bx) in zip(meta["par"].items(), axes, strict=True):
     for s in ("MOA", "OGLE", "KMTNet"):
         if f"{star}|{s}" in z:
             q = z[f"{star}|{s}"]
@@ -33,7 +39,8 @@ axes[0, 1].text(1.05, 2.55, "pulsator lensed", fontsize=style.LABEL_SIZE)
 axes[0, 1].text(2.85, 0.5, "neighbor lensed", fontsize=style.LABEL_SIZE, color=style.MUTED, ha="right")
 axes[-1, 0].set_xlabel("HJD $-$ 2450000 (d)")
 axes[-1, 1].set_xlabel("Magnification $A$")
-fig.align_ylabels(axes[:, 0]); fig.align_ylabels(axes[:, 1])
+fig.align_ylabels(axes[:, 0])
+fig.align_ylabels(axes[:, 1])
 fig.set_dpi(300)
 plt.rcParams["savefig.dpi"] = 300
 style.save(fig, "events")
