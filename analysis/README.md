@@ -14,6 +14,7 @@ Run from a folder holding `py/` (these scripts), `dl/` (downloads) and `work/` (
 | Same tests on all 733 survivors | `survey.py`, `survey_refit.py` (two fits that needed a different solver) | `sv_*.json` |
 | Expected numbers | `expect.py`, `rates.py`, `lprate.py` | printed |
 | Blending from pulsation | `blend.py` | printed |
+| Distance of DSCT-04646 | `dsctdist.py` | printed |
 | Long-period variables | `lpvscan.py`, `lpvfit.py`, `fsfit.py` | `fit_o3lpv.json` |
 | Neighbor-lensed RRLYR-08624 | `f8624.py`, `w06.py` | printed |
 | Expected rates, ZTF and ASAS-SN targets | `exprate.py` | printed |

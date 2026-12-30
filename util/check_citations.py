@@ -266,6 +266,13 @@ def validate_ads(entries: dict) -> list[str]:
     for key, (_kind, fields, _source) in entries.items():
         docs, how = ads_find(fields)
         time.sleep(0.1)
+        record = datacite_record(doi_of(fields)) if not docs and doi_of(fields) else None
+        if record:
+            issues = compare(fields, record)
+            print(f"{key:<28} {'(DataCite)':<22} {'doi':<12} {'; '.join(issues) if issues else 'OK'}")
+            if issues:
+                problems.append(key)
+            continue
         if not docs:
             print(f"{key:<28} {'NOT FOUND':<22} {how:<12} {fields.get('title', '')}")
             problems.append(key)
@@ -336,6 +343,21 @@ def crossref_record(doi: str) -> dict | None:
     }
 
 
+def datacite_record(doi: str) -> dict | None:
+    """DOIs that Crossref does not hold, such as those of Zenodo and Valency Hub."""
+    raw = get("https://api.datacite.org/dois/" + urllib.parse.quote(doi, safe="/"))
+    if raw is None:
+        return None
+    data = json.loads(raw)["data"]["attributes"]
+    creator = (data.get("creators") or [{}])[0]
+    return {
+        "title": (data.get("titles") or [{}])[0].get("title", ""),
+        "year": data.get("publicationYear"),
+        "first_author": creator.get("familyName") or creator.get("name", "").split(",")[0],
+        "doi": data.get("doi", ""),
+    }
+
+
 def arxiv_record(eprint: str) -> dict | None:
     raw = get("https://export.arxiv.org/api/query?id_list=" + urllib.parse.quote(eprint))
     if raw is None:
@@ -359,6 +381,8 @@ def validate_open(entries: dict) -> list[str]:
         try:
             if doi:
                 record, how = crossref_record(doi), "crossref"
+                if record is None:
+                    record, how = datacite_record(doi), "datacite"
             elif eprint:
                 record, how = arxiv_record(eprint), "arxiv"
                 # arXiv gives the posting year, which can precede the journal year of a published paper.
